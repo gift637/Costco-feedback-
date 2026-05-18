@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Costco Member Feedback</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --costco-blue: #005DAA;
+      --costco-red: #E31837;
+      --costco-gold: #F5A623;
+      --bg-light: #F0F4FA;
+      --bg-card: #E8EFF8;
+      --text-dark: #1A2340;
+      --text-muted: #5A6580;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      background: var(--white);
+      border-bottom: 1px solid #dde4f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo {
+      width: 38px;
+      height: 38px;
+      background: var(--costco-blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: -1px;
+    }
+
+    .nav-brand span {
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--text-dark);
+    }
+
+    .nav-cta {
+      background: var(--costco-red);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 22px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover { background: #c0122c; transform: scale(1.03); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--white);
+      text-align: center;
+      padding: 60px 28px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, #E3EDFA 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, #fde8ec 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFF3E0;
+      border: 1px solid #FFCC80;
+      color: #E65100;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 9vw, 52px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--text-dark);
+      animation: fadeDown 0.7s 0.1s ease both;
+    }
+
+    .hero h1 .accent {
+      color: var(--costco-red);
+      display: block;
+    }
+
+    .hero p {
+      margin: 22px auto 0;
+      max-width: 340px;
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      animation: fadeDown 0.7s 0.2s ease both;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 34px;
+      background: var(--costco-red);
+      color: var(--white);
+      border: none;
+      border-radius: 14px;
+      padding: 16px 36px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 6px 20px rgba(227,24,55,0.30);
+      animation: fadeDown 0.7s 0.3s ease both;
+    }
+
+    .hero-cta:hover {
+      background: #c0122c;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(227,24,55,0.35);
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      animation: fadeDown 0.7s 0.35s ease both;
+    }
+
+    .hero-note svg { color: var(--costco-blue); }
+
+    /* ── FEATURES GRID ── */
+    .features {
+      background: var(--bg-card);
+      padding: 48px 20px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,93,170,0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,93,170,0.13);
+    }
+
+    .feature-card:nth-child(1) { animation-delay: 0.05s; }
+    .feature-card:nth-child(2) { animation-delay: 0.12s; }
+    .feature-card:nth-child(3) { animation-delay: 0.19s; }
+    .feature-card:nth-child(4) { animation-delay: 0.26s; }
+
+    .icon-wrap {
+      width: 54px;
+      height: 54px;
+      background: #E8EFF8;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .icon-wrap svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--costco-blue);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .feature-card h3 {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--costco-blue);
+      margin-bottom: 7px;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how {
+      background: var(--white);
+      padding: 52px 24px 56px;
+      text-align: center;
+    }
+
+    .how h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .how .sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      text-align: left;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 46px;
+      width: 2px;
+      height: calc(100% - 10px);
+      background: linear-gradient(to bottom, var(--costco-blue), transparent);
+      opacity: 0.2;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      background: var(--costco-blue);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .step-body {
+      padding: 8px 0 30px;
+    }
+
+    .step-body h4 {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .step-body p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ── TRUST STRIP ── */
+    .trust {
+      background: var(--costco-blue);
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .trust p {
+      color: rgba(255,255,255,0.75);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .trust strong {
+      color: var(--costco-gold);
+      font-size: 22px;
+      font-family: 'Playfair Display', serif;
+      display: block;
+    }
+
+    /* ── FOOTER CTA ── */
+    .footer-cta {
+      background: var(--bg-light);
+      padding: 44px 24px 56px;
+      text-align: center;
+    }
+
+    .footer-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .footer-cta p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .footer-cta-btn {
+      background: var(--costco-red);
+      color: var(--white);
+      border: none;
+      border-radius: 14px;
+      padding: 16px 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(227,24,55,0.28);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .footer-cta-btn:hover {
+      background: #c0122c;
+      transform: translateY(-2px);
+    }
+
+    .footer-cta button {
+      background: var(--costco-red);
+      color: var(--white);
+      border: none;
+      border-radius: 14px;
+      padding: 16px 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(227,24,55,0.28);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .footer-cta button:hover {
+      background: #c0122c;
+      transform: translateY(-2px);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-brand">
+      <div class="nav-logo">C</div>
+      <span>Costco Feedback</span>
+    </div>
+    <a href="https://trksy.org/aff_c?offer_id=1323&aff_id=63747" target="_blank" class="nav-cta" style="text-decoration:none;">Get Started</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">🎯 Limited Time Offer</div>
+    <h1>
+      Share your<br>thoughts.
+      <span class="accent">Earn $500.</span>
+    </h1>
+    <p>Your opinions about Costco matter. Help us improve the member experience and receive $500 as our way of saying thanks.</p>
+    <a href="https://trksy.org/aff_c?offer_id=1323&aff_id=63747" target="_blank" class="hero-cta" style="text-decoration:none;">
+      Get Started
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <div class="hero-note">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      No purchase required
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>5 Minutes</h3>
+        <p>Quick and easy process that takes just 5 minutes of your time.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Secure & Private</h3>
+        <p>Your information is completely secure and your privacy is protected.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3>Instant Qualification</h3>
+        <p>Find out immediately if you qualify for our $500 feedback program.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h3>Guaranteed Payout</h3>
+        <p>Receive your $500 reward once you complete the feedback process.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <h2>How it works</h2>
+    <p class="sub">Three simple steps to share your feedback and earn your reward</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Check Your Eligibility</h4>
+          <p>Answer a few quick questions to confirm you're a Costco member and qualify for the program.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Share Your Feedback</h4>
+          <p>Tell us about your shopping experience, product preferences, and what you'd like to see improved.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Receive Your $500</h4>
+          <p>Once your feedback is submitted, your $500 reward will be processed and sent to you promptly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="trust">
+    <p>Members have already earned</p>
+    <strong>Over $2.4 Million in Rewards</strong>
+    <p style="margin-top:6px;">Join thousands of satisfied Costco members</p>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <section class="footer-cta" id="cta">
+    <h2>Ready to earn your $500?</h2>
+    <p>It only takes 5 minutes. No purchase necessary.</p>
+    <a href="https://trksy.org/aff_c?offer_id=1323&aff_id=63747" target="_blank" class="footer-cta-btn" style="text-decoration:none; display:inline-block;">Get Started →</a>
+  </section>
+
+  <script></script>
+</body>
+</html>
